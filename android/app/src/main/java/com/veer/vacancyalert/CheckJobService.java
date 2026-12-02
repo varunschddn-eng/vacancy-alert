@@ -31,6 +31,12 @@ public class CheckJobService extends JobService {
             } catch (Exception e) {
                 retry = true;
             }
+            try {
+                if (Sync.phoneDue(getApplicationContext())) {
+                    Sync.phoneCheck(getApplicationContext(), true);
+                }
+            } catch (Exception ignored) {
+            }
             jobFinished(params, retry);
         }).start();
         return true;

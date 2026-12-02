@@ -18,6 +18,7 @@ final class Post {
     String firstSeen;   // yyyy-MM-dd
     boolean multi;      // notice covers several subjects, English included
     boolean unconfirmed; // notice couldn't be read (e.g. scanned PDF)
+    boolean fromPhone;   // found by the phone itself (sites that block GitHub)
 
     boolean contractual() {
         return "contractual".equals(type);
@@ -35,7 +36,34 @@ final class Post {
         p.firstSeen = o.optString("first_seen", "");
         p.multi = o.optBoolean("multi_subject", false);
         p.unconfirmed = o.optBoolean("subject_unconfirmed", false);
+        p.fromPhone = o.optBoolean("from_phone", false);
         return p;
+    }
+
+    JSONObject toJson() {
+        JSONObject o = new JSONObject();
+        try {
+            o.put("id", id);
+            o.put("title", title);
+            o.put("source", source);
+            o.put("url", url);
+            o.put("type", type);
+            o.put("last_date", lastDate == null ? JSONObject.NULL : lastDate);
+            o.put("first_seen", firstSeen);
+            o.put("multi_subject", multi);
+            o.put("subject_unconfirmed", unconfirmed);
+            o.put("from_phone", fromPhone);
+        } catch (JSONException ignored) {
+        }
+        return o;
+    }
+
+    static JSONArray phoneSourcesOf(String json) {
+        try {
+            return new JSONObject(json).optJSONArray("phone_sources");
+        } catch (JSONException e) {
+            return null;
+        }
     }
 
     static List<Post> parseAll(String json) throws JSONException {

@@ -114,7 +114,7 @@ public class MainActivity extends Activity {
         LinearLayout tabs = row();
         tabAll = button("All posts", v -> { savedTab = false; render(); });
         tabSaved = button("★ Saved", v -> { savedTab = true; render(); });
-        Button refreshBtn = button("↻ Refresh", v -> refresh());
+        Button refreshBtn = button("↻ Refresh", v -> refresh(true));
         toggleStyle(refreshBtn, false);
         tabs.addView(tabAll);
         tabs.addView(tabSaved);
@@ -153,36 +153,40 @@ public class MainActivity extends Activity {
     // ---------------- data ----------------
 
     private void loadCache() {
-        String c = store.cache();
-        if (c != null) {
-            try {
-                all = Post.parseAll(c);
-            } catch (Exception ignored) {
-                all = new ArrayList<>();
-            }
-        }
+        all = Sync.merged(this);
         render();
     }
 
     private void refresh() {
+        refresh(false);
+    }
+
+    /** Gets GitHub's list, then (if due, or forced) checks the blocked sites from the phone. */
+    private void refresh(boolean forcePhone) {
         if (updating) return;
         updating = true;
         status.setText("Checking for new posts…");
         new Thread(() -> {
+            boolean ok = true;
             try {
                 List<Post> fresh = Sync.run(getApplicationContext(), false);
-                runOnUiThread(() -> {
-                    updating = false;
-                    all = fresh;
-                    render();
-                });
+                runOnUiThread(() -> { all = fresh; render(); status.setText("Checking government sites from your phone…"); });
             } catch (Exception e) {
-                runOnUiThread(() -> {
-                    updating = false;
-                    render();
-                    status.setText("Couldn't update (check your internet). Showing the last saved list.");
-                });
+                ok = false;
             }
+            if (forcePhone || Sync.phoneDue(getApplicationContext())) {
+                runOnUiThread(() -> status.setText("Checking government sites from your phone… (up to 2 min)"));
+                List<Post> fresh = Sync.phoneCheck(getApplicationContext(), false);
+                runOnUiThread(() -> { all = fresh; });
+            }
+            final boolean serverOk = ok;
+            runOnUiThread(() -> {
+                updating = false;
+                render();
+                if (!serverOk) {
+                    status.setText("Couldn't reach GitHub (check your internet). Showing the last saved list.");
+                }
+            });
         }).start();
     }
 
@@ -235,8 +239,9 @@ public class MainActivity extends Activity {
         toggleStyle(fCon, filter.equals("contractual"));
 
         if (!updating) {
+            String phone = store.phoneStatus();
             status.setText("Updated: " + updatedText() + "  ·  " + shown.size() + " post"
-                    + (shown.size() == 1 ? "" : "s"));
+                    + (shown.size() == 1 ? "" : "s") + (phone == null ? "" : "\n" + phone));
         }
         if (savedTab) {
             empty.setText("No saved posts yet.\nTap ☆ Save on a post to get last-date reminders.");
@@ -355,7 +360,9 @@ public class MainActivity extends Activity {
             String seenText = seen == null ? "" : "  ·  found " + seen.format(SHOW_DATE);
             card.addView(line(p.source + seenText, GREY, 13));
 
-            if (p.unconfirmed) {
+            if (p.unconfirmed && p.fromPhone) {
+                card.addView(line("Subject not shown in the title. Open the notice to check for English.", GREY, 13));
+            } else if (p.unconfirmed) {
                 card.addView(line("Couldn't read this notice. It may include English, please check.", GREY, 13));
             } else if (p.multi) {
                 card.addView(line("Multiple subjects – English included", GREY, 13));

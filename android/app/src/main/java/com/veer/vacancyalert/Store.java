@@ -23,6 +23,26 @@ final class Store {
         sp.edit().putString("cache", json).apply();
     }
 
+    String phonePosts() {
+        return sp.getString("phone_posts", "{\"posts\":[]}");
+    }
+
+    void setPhonePosts(String json) {
+        sp.edit().putString("phone_posts", json).apply();
+    }
+
+    long lastPhoneCheck() {
+        return sp.getLong("phone_checked", 0);
+    }
+
+    void setPhoneCheck(long when, String status) {
+        sp.edit().putLong("phone_checked", when).putString("phone_status", status).apply();
+    }
+
+    String phoneStatus() {
+        return sp.getString("phone_status", null);
+    }
+
     Set<String> set(String key) {
         return new HashSet<>(sp.getStringSet(key, Collections.<String>emptySet()));
     }

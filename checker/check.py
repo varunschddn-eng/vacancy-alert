@@ -13,6 +13,7 @@ import io
 import json
 import os
 import re
+import ssl
 import sys
 import warnings
 from urllib.parse import urljoin, urldefrag
@@ -58,6 +59,14 @@ NOT_VACANCY_RE = re.compile(
     r"document\s*verification|score\s*card|\bmarks\b|"
     r"परिणाम|उत्तर\s*कुंजी|प्रवेश\s*पत्र|साक्षात्कार\s*कार्यक्रम",
     re.I)
+NEWS_RE = re.compile(
+    r"\bjoins?\b|appointed|alumn|congratulat|award|felicitat|story|obituary|"
+    r"condolence|seminar|conference|workshop|webinar|\blecture\b|"
+    r"memorial|newsletter|press\s*note|achievement", re.I)
+VACANCY_RE = re.compile(
+    r"advertisement|advt|recruitment|vacanc|application|apply|walk[\s-]*in|"
+    r"notification|engagement|empanel|invit|online\s*form|\bposts?\b|"
+    r"विज्ञापन|भर्ती|रिक्त|आवेदन", re.I)
 ENGLISH_RE = re.compile(r"\benglish\b|अंग्रेजी|अंग्रेज़ी|अंग्रेज़ी", re.I)
 OTHER_SUBJECTS = [
     "hindi", "sanskrit", "urdu", "history", "geography", "economics",
@@ -91,10 +100,13 @@ def norm(text):
 
 
 def parse_date(s):
+    """Return the date that appears first in s (or None)."""
+    found = []
     for i, rx in enumerate(DATE_RES):
         m = rx.search(s)
-        if not m:
-            continue
+        if m:
+            found.append((m.start(), i, m))
+    for _, i, m in sorted(found, key=lambda x: x[0]):
         try:
             if i == 0:
                 d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
@@ -113,8 +125,8 @@ def find_last_date(text):
     """Return the latest plausible date written just after 'last date'."""
     best = None
     for m in LAST_DATE_RE.finditer(text or ""):
-        d = parse_date(text[m.end(): m.end() + 120])
-        if d and TODAY - dt.timedelta(days=60) <= d <= TODAY + dt.timedelta(days=365):
+        d = parse_date(text[m.end(): m.end() + 50])
+        if d and TODAY - dt.timedelta(days=7) <= d <= TODAY + dt.timedelta(days=365):
             if best is None or d > best:
                 best = d
     return best
@@ -129,12 +141,31 @@ def other_subjects(text):
     return [s for s in OTHER_SUBJECTS if re.search(r"\b" + re.escape(s) + r"\b", t)]
 
 
+class LegacySSLAdapter(requests.adapters.HTTPAdapter):
+    """Lets us talk to old government servers (e.g. HPPSC) with outdated TLS."""
+    def init_poolmanager(self, *args, **kwargs):
+        ctx = ssl.create_default_context()
+        ctx.check_hostname = False
+        ctx.verify_mode = ssl.CERT_NONE
+        ctx.options |= getattr(ssl, "OP_LEGACY_SERVER_CONNECT", 0x4)
+        try:
+            ctx.set_ciphers("DEFAULT:@SECLEVEL=1")
+        except ssl.SSLError:
+            pass
+        kwargs["ssl_context"] = ctx
+        return super().init_poolmanager(*args, **kwargs)
+
+
+LEGACY = requests.Session()
+LEGACY.mount("https://", LegacySSLAdapter())
+
+
 def fetch(url, stream=False):
     try:
         r = requests.get(url, headers=HEADERS, timeout=40, stream=stream)
     except requests.exceptions.SSLError:
-        # Many government sites have broken certificates.
-        r = requests.get(url, headers=HEADERS, timeout=40, stream=stream, verify=False)
+        # Many government sites have broken or outdated certificates.
+        r = LEGACY.get(url, headers=HEADERS, timeout=40, stream=stream, verify=False)
     r.raise_for_status()
     return r
 
@@ -148,9 +179,9 @@ def document_text(url):
         for chunk in r.iter_content(65536):
             data += chunk
             if len(data) > MAX_PDF_BYTES:
-                return "", False
+                return "", False, True
         if PdfReader is None:
-            return "", False
+            return "", False, True
         try:
             reader = PdfReader(io.BytesIO(data))
             parts = []
@@ -158,14 +189,21 @@ def document_text(url):
                 parts.append(page.extract_text() or "")
             text = norm(" ".join(parts))
         except Exception:
-            return "", False
-        return text, len(text) > 200   # scanned PDFs give almost no text
+            return "", False, True
+        return text, len(text) > 200, True   # scanned PDFs give almost no text
     html = r.content[:3_000_000]
     soup = BeautifulSoup(html, "html.parser")
-    for tag in soup(["script", "style", "nav", "header", "footer"]):
+    for tag in soup(["script", "style", "nav", "header", "footer", "aside", "form"]):
         tag.decompose()
-    text = norm(soup.get_text(" "))
-    return text, len(text) > 200
+    for tag in soup.find_all(attrs={"class": True}) + soup.find_all(attrs={"id": True}):
+        if tag.decomposed if hasattr(tag, "decomposed") else False:
+            continue
+        label = " ".join(tag.get("class") or []) + " " + (tag.get("id") or "")
+        if re.search(r"nav|menu|sidebar|footer|header|breadcrumb|marquee|ticker", label, re.I):
+            tag.decompose()
+    main_part = soup.find("article") or soup.find("main") or soup
+    text = norm(main_part.get_text(" "))
+    return text, len(text) > 200, False
 
 
 def candidate_links(page_url, html):
@@ -203,7 +241,9 @@ def first_filter(link):
     if not POST_RE.search(c):
         return None
     own = link["text"] if len(link["text"]) >= 15 else c
-    if SCHOOL_RE.search(own) or NOT_VACANCY_RE.search(own):
+    if SCHOOL_RE.search(own) or NOT_VACANCY_RE.search(own) or NEWS_RE.search(own):
+        return None
+    if not VACANCY_RE.search(c):
         return None
     ys = years_in(c)
     if ys and max(ys) < (TODAY - dt.timedelta(days=150)).year:
@@ -217,14 +257,15 @@ def decide(link, budget):
     english = bool(ENGLISH_RE.search(c))
     others = other_subjects(c)
     info = {"english": english, "multi": bool(others) or bool(MANY_SUBJECTS_RE.search(c)),
-            "unconfirmed": False, "doc_text": ""}
+            "unconfirmed": False, "doc_text": "", "pdf": False}
     if english:
         # Still try to read the last date from the document if cheap enough.
         if budget["left"] > 0:
             budget["left"] -= 1
             try:
-                text, _ = document_text(link["url"])
+                text, _, is_pdf = document_text(link["url"])
                 info["doc_text"] = text[:200000]
+                info["pdf"] = is_pdf
                 if len(other_subjects(text)) >= 2:
                     info["multi"] = True
             except Exception:
@@ -236,9 +277,9 @@ def decide(link, budget):
         return "retry"
     budget["left"] -= 1
     try:
-        text, readable = document_text(link["url"])
+        text, readable, is_pdf = document_text(link["url"])
     except Exception:
-        text, readable = "", False
+        text, readable, is_pdf = "", False, False
     if not readable:
         info["unconfirmed"] = True     # scanned PDF or unreachable page
         return info
@@ -246,6 +287,7 @@ def decide(link, budget):
         info["english"] = True
         info["multi"] = len(other_subjects(text)) >= 1
         info["doc_text"] = text[:200000]
+        info["pdf"] = is_pdf
         return info
     return None
 
@@ -268,12 +310,19 @@ def main():
     with open(os.path.join(ROOT, "sources.json"), encoding="utf-8") as f:
         sources = json.load(f)
     old = load("vacancies.json", {"posts": []})
-    posts = {p["id"]: p for p in old.get("posts", [])}
+    posts = {}
+    for p in old.get("posts", []):     # re-apply today's filters to old entries
+        if first_filter({"text": p["title"], "combined": p["title"]}):
+            posts[p["id"]] = p
     cache = load("link_cache.json", {})       # url -> "skip" | "post"
     budget = {"left": MAX_DETAIL_FETCHES}
     health = []
 
+    phone_sources = [{"name": s["name"], "urls": s["urls"]}
+                     for s in sources if s.get("where") == "phone"]
     for src in sources:
+        if src.get("where") == "phone":
+            continue                   # these sites block GitHub; the app checks them
         h = {"source": src["name"], "ok": True, "links": 0, "matches": 0, "error": ""}
         for page in src["urls"]:
             try:
@@ -301,7 +350,9 @@ def main():
                     continue
                 cache[link["url"]] = "post"
                 text_for_type = link["combined"] + " " + info["doc_text"][:3000]
-                last = find_last_date(link["combined"]) or find_last_date(info["doc_text"])
+                last = find_last_date(link["text"])
+                if not last and info["pdf"]:   # web pages carry unrelated dates
+                    last = find_last_date(info["doc_text"])
                 posts[pid] = {
                     "id": pid,
                     "title": link["text"][:220],
@@ -329,7 +380,7 @@ def main():
     kept.sort(key=lambda p: (p["first_seen"], p["title"]), reverse=True)
 
     now = dt.datetime.now(IST).replace(microsecond=0).isoformat()
-    save("vacancies.json", {"updated": now, "posts": kept})
+    save("vacancies.json", {"updated": now, "posts": kept, "phone_sources": phone_sources})
     save("health.json", {"checked": now, "sources": health})
     if len(cache) > 20000:      # keep the cache file small
         cache = dict(list(cache.items())[-15000:])
