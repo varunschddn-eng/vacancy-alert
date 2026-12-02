@@ -1,0 +1,60 @@
+package com.veer.vacancyalert;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** One vacancy notice, as written by the checker in data/vacancies.json. */
+final class Post {
+    String id;
+    String title;
+    String source;
+    String url;
+    String type;        // "permanent" or "contractual"
+    String lastDate;    // yyyy-MM-dd, or null when the checker couldn't read it
+    String firstSeen;   // yyyy-MM-dd
+    boolean multi;      // notice covers several subjects, English included
+    boolean unconfirmed; // notice couldn't be read (e.g. scanned PDF)
+
+    boolean contractual() {
+        return "contractual".equals(type);
+    }
+
+    static Post from(JSONObject o) {
+        Post p = new Post();
+        p.id = o.optString("id");
+        p.title = o.optString("title");
+        p.source = o.optString("source");
+        p.url = o.optString("url");
+        p.type = o.optString("type", "permanent");
+        p.lastDate = o.isNull("last_date") ? null : o.optString("last_date", null);
+        if (p.lastDate != null && p.lastDate.isEmpty()) p.lastDate = null;
+        p.firstSeen = o.optString("first_seen", "");
+        p.multi = o.optBoolean("multi_subject", false);
+        p.unconfirmed = o.optBoolean("subject_unconfirmed", false);
+        return p;
+    }
+
+    static List<Post> parseAll(String json) throws JSONException {
+        List<Post> out = new ArrayList<>();
+        JSONArray arr = new JSONObject(json).optJSONArray("posts");
+        if (arr == null) return out;
+        for (int i = 0; i < arr.length(); i++) {
+            JSONObject o = arr.optJSONObject(i);
+            if (o != null) out.add(from(o));
+        }
+        return out;
+    }
+
+    static String updatedOf(String json) {
+        try {
+            JSONObject o = new JSONObject(json);
+            return o.isNull("updated") ? null : o.optString("updated", null);
+        } catch (JSONException e) {
+            return null;
+        }
+    }
+}
