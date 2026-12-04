@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-04T09:22:50+05:30",
+ "checked": "2026-12-04T19:19:05+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
@@ -46,7 +46,7 @@
   {
    "source": "Kerala PSC",
    "ok": true,
-   "links": 82,
+   "links": 76,
    "matches": 0,
    "error": ""
   },
@@ -60,7 +60,7 @@
   {
    "source": "JNU",
    "ok": true,
-   "links": 254,
+   "links": 252,
    "matches": 0,
    "error": ""
   },
@@ -81,29 +81,29 @@
   {
    "source": "Jamia Millia Islamia",
    "ok": true,
-   "links": 220,
+   "links": 221,
    "matches": 0,
    "error": ""
   },
   {
    "source": "University of Allahabad",
    "ok": true,
-   "links": 334,
+   "links": 335,
    "matches": 0,
    "error": ""
   },
   {
    "source": "University of Hyderabad",
    "ok": true,
-   "links": 118,
+   "links": 119,
    "matches": 0,
    "error": ""
   },
   {
    "source": "FreeJobAlert",
    "ok": true,
-   "links": 315,
-   "matches": 1,
+   "links": 327,
+   "matches": 0,
    "error": ""
   }
  ]
