@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-04T19:19:05+05:30",
+ "checked": "2026-12-05T08:59:18+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
@@ -60,7 +60,7 @@
   {
    "source": "JNU",
    "ok": true,
-   "links": 252,
+   "links": 249,
    "matches": 0,
    "error": ""
   },
@@ -102,7 +102,7 @@
   {
    "source": "FreeJobAlert",
    "ok": true,
-   "links": 327,
+   "links": 328,
    "matches": 0,
    "error": ""
   }
