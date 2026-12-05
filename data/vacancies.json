@@ -1,1 +1,248 @@
-{"updated": null, "posts": [], "phone_sources": [], "all_sources": []}
+{
+ "updated": "2026-12-05T20:18:23+05:30",
+ "posts": [],
+ "phone_sources": [
+  {
+   "name": "UPESSC (Uttar Pradesh)",
+   "urls": [
+    "https://upessc.up.gov.in/"
+   ]
+  },
+  {
+   "name": "RPSC (Rajasthan)",
+   "urls": [
+    "https://rpsc.rajasthan.gov.in/"
+   ]
+  },
+  {
+   "name": "HPSC (Haryana)",
+   "urls": [
+    "https://hpsc.gov.in/"
+   ]
+  },
+  {
+   "name": "JKPSC (Jammu & Kashmir)",
+   "urls": [
+    "https://jkpsc.nic.in/"
+   ]
+  },
+  {
+   "name": "PPSC (Punjab)",
+   "urls": [
+    "https://ppsc.gov.in/"
+   ]
+  },
+  {
+   "name": "UKPSC (Uttarakhand)",
+   "urls": [
+    "https://psc.uk.gov.in/"
+   ]
+  },
+  {
+   "name": "MPPSC (Madhya Pradesh)",
+   "urls": [
+    "https://mppsc.mp.gov.in/"
+   ]
+  },
+  {
+   "name": "CGPSC (Chhattisgarh)",
+   "urls": [
+    "https://psc.cg.gov.in/"
+   ]
+  },
+  {
+   "name": "GPSC (Gujarat)",
+   "urls": [
+    "https://gpsc.gujarat.gov.in/"
+   ]
+  },
+  {
+   "name": "TN TRB (Tamil Nadu)",
+   "urls": [
+    "https://trb.tn.gov.in/"
+   ]
+  },
+  {
+   "name": "Delhi University",
+   "urls": [
+    "https://www.du.ac.in/"
+   ]
+  },
+  {
+   "name": "Employment News",
+   "urls": [
+    "https://www.employmentnews.gov.in/"
+   ]
+  },
+  {
+   "name": "Sarkari Result",
+   "urls": [
+    "https://www.sarkariresult.com/"
+   ]
+  }
+ ],
+ "all_sources": [
+  {
+   "name": "UPESSC (Uttar Pradesh)",
+   "url": "https://upessc.up.gov.in/",
+   "where": "phone",
+   "ok": null
+  },
+  {
+   "name": "UPPSC (Uttar Pradesh)",
+   "url": "https://uppsc.up.nic.in/",
+   "where": "server",
+   "ok": true
+  },
+  {
+   "name": "RPSC (Rajasthan)",
+   "url": "https://rpsc.rajasthan.gov.in/",
+   "where": "phone",
+   "ok": null
+  },
+  {
+   "name": "HPSC (Haryana)",
+   "url": "https://hpsc.gov.in/",
+   "where": "phone",
+   "ok": null
+  },
+  {
+   "name": "JKPSC (Jammu & Kashmir)",
+   "url": "https://jkpsc.nic.in/",
+   "where": "phone",
+   "ok": null
+  },
+  {
+   "name": "HPPSC (Himachal Pradesh)",
+   "url": "https://hppsc.hp.gov.in/",
+   "where": "server",
+   "ok": false
+  },
+  {
+   "name": "PPSC (Punjab)",
+   "url": "https://ppsc.gov.in/",
+   "where": "phone",
+   "ok": null
+  },
+  {
+   "name": "UKPSC (Uttarakhand)",
+   "url": "https://psc.uk.gov.in/",
+   "where": "phone",
+   "ok": null
+  },
+  {
+   "name": "MPPSC (Madhya Pradesh)",
+   "url": "https://mppsc.mp.gov.in/",
+   "where": "phone",
+   "ok": null
+  },
+  {
+   "name": "CGPSC (Chhattisgarh)",
+   "url": "https://psc.cg.gov.in/",
+   "where": "phone",
+   "ok": null
+  },
+  {
+   "name": "BSUSC (Bihar)",
+   "url": "https://bsusc.bihar.gov.in/",
+   "where": "server",
+   "ok": true
+  },
+  {
+   "name": "JPSC (Jharkhand)",
+   "url": "https://jpsc.gov.in/",
+   "where": "server",
+   "ok": true
+  },
+  {
+   "name": "WBCSC (West Bengal)",
+   "url": "https://wbcsc.org.in/wbcsc/",
+   "where": "server",
+   "ok": true
+  },
+  {
+   "name": "OPSC (Odisha)",
+   "url": "https://opsc.gov.in/",
+   "where": "server",
+   "ok": true
+  },
+  {
+   "name": "GPSC (Gujarat)",
+   "url": "https://gpsc.gujarat.gov.in/",
+   "where": "phone",
+   "ok": null
+  },
+  {
+   "name": "TN TRB (Tamil Nadu)",
+   "url": "https://trb.tn.gov.in/",
+   "where": "phone",
+   "ok": null
+  },
+  {
+   "name": "Kerala PSC",
+   "url": "https://www.keralapsc.gov.in/",
+   "where": "server",
+   "ok": true
+  },
+  {
+   "name": "Delhi University",
+   "url": "https://www.du.ac.in/",
+   "where": "both",
+   "ok": false
+  },
+  {
+   "name": "JNU",
+   "url": "https://www.jnu.ac.in/",
+   "where": "server",
+   "ok": true
+  },
+  {
+   "name": "BHU",
+   "url": "https://www.bhu.ac.in/",
+   "where": "server",
+   "ok": true
+  },
+  {
+   "name": "AMU",
+   "url": "https://www.amu.ac.in/",
+   "where": "server",
+   "ok": true
+  },
+  {
+   "name": "Jamia Millia Islamia",
+   "url": "https://www.jmi.ac.in/",
+   "where": "server",
+   "ok": true
+  },
+  {
+   "name": "University of Allahabad",
+   "url": "https://www.allduniv.ac.in/",
+   "where": "server",
+   "ok": true
+  },
+  {
+   "name": "University of Hyderabad",
+   "url": "https://uohyd.ac.in/",
+   "where": "server",
+   "ok": true
+  },
+  {
+   "name": "Employment News",
+   "url": "https://www.employmentnews.gov.in/",
+   "where": "phone",
+   "ok": null
+  },
+  {
+   "name": "FreeJobAlert",
+   "url": "https://www.freejobalert.com/",
+   "where": "server",
+   "ok": true
+  },
+  {
+   "name": "Sarkari Result",
+   "url": "https://www.sarkariresult.com/",
+   "where": "phone",
+   "ok": null
+  }
+ ]
+}
