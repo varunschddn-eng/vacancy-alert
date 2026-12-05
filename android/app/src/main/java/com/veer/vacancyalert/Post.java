@@ -19,6 +19,13 @@ final class Post {
     boolean multi;      // notice covers several subjects, English included
     boolean unconfirmed; // notice couldn't be read (e.g. scanned PDF)
     boolean fromPhone;   // found by the phone itself (sites that block GitHub)
+    String english;      // "yes" (in title), "likely" (in the notice), "unknown"
+    String qualification; // e.g. "Master's (55%) + NET/SET, or PhD", or null
+    String selection;     // e.g. "Written exam + interview", or null
+
+    boolean englishKnown() {
+        return !"unknown".equals(english);
+    }
 
     boolean contractual() {
         return "contractual".equals(type);
@@ -37,6 +44,11 @@ final class Post {
         p.multi = o.optBoolean("multi_subject", false);
         p.unconfirmed = o.optBoolean("subject_unconfirmed", false);
         p.fromPhone = o.optBoolean("from_phone", false);
+        p.english = o.optString("english", p.unconfirmed ? "unknown" : (p.multi ? "likely" : "yes"));
+        p.qualification = o.isNull("qualification") ? null : o.optString("qualification", null);
+        p.selection = o.isNull("selection") ? null : o.optString("selection", null);
+        if (p.qualification != null && p.qualification.isEmpty()) p.qualification = null;
+        if (p.selection != null && p.selection.isEmpty()) p.selection = null;
         return p;
     }
 
@@ -53,9 +65,20 @@ final class Post {
             o.put("multi_subject", multi);
             o.put("subject_unconfirmed", unconfirmed);
             o.put("from_phone", fromPhone);
+            o.put("english", english);
+            o.put("qualification", qualification == null ? JSONObject.NULL : qualification);
+            o.put("selection", selection == null ? JSONObject.NULL : selection);
         } catch (JSONException ignored) {
         }
         return o;
+    }
+
+    static JSONArray allSourcesOf(String json) {
+        try {
+            return new JSONObject(json).optJSONArray("all_sources");
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     static JSONArray phoneSourcesOf(String json) {

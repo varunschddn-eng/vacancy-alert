@@ -16,7 +16,7 @@
   {"name": "GPSC (Gujarat)", "urls": ["https://gpsc.gujarat.gov.in/"], "where": "phone"},
   {"name": "TN TRB (Tamil Nadu)", "urls": ["https://trb.tn.gov.in/"], "where": "phone"},
   {"name": "Kerala PSC", "urls": ["https://www.keralapsc.gov.in/"], "where": "server"},
-  {"name": "Delhi University", "urls": ["https://www.du.ac.in/"], "where": "server"},
+  {"name": "Delhi University", "urls": ["https://www.du.ac.in/"], "where": "both"},
   {"name": "JNU", "urls": ["https://www.jnu.ac.in/"], "where": "server"},
   {"name": "BHU", "urls": ["https://www.bhu.ac.in/"], "where": "server"},
   {"name": "AMU", "urls": ["https://www.amu.ac.in/"], "where": "server"},

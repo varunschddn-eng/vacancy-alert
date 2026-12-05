@@ -12,7 +12,13 @@ import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.app.AlertDialog;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.Gravity;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.widget.EditText;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
@@ -32,6 +38,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 public class MainActivity extends Activity {
     private static final int BLUE = 0xFF1E4D8C;
     private static final int GREEN = 0xFF2E7D32;
@@ -47,10 +56,12 @@ public class MainActivity extends Activity {
     private boolean savedTab = false;
     private String filter = "all";       // all | permanent | contractual
     private boolean updating = false;
+    private boolean showUnsure = false;  // posts whose subject (English?) isn't known
+    private String query = "";
 
     private TextView status;
     private TextView empty;
-    private Button tabAll, tabSaved, fAll, fPerm, fCon;
+    private Button tabAll, tabSaved, fAll, fPerm, fCon, unsureBtn;
     private PostAdapter adapter;
 
     @Override
@@ -129,6 +140,33 @@ public class MainActivity extends Activity {
         filters.addView(fPerm);
         filters.addView(fCon);
         root.addView(filters);
+
+        LinearLayout searchRow = row();
+        EditText search = new EditText(this);
+        search.setHint("🔍 Search title, source…");
+        search.setSingleLine(true);
+        search.setTextSize(15);
+        GradientDrawable sb = new GradientDrawable();
+        sb.setCornerRadius(dp(8));
+        sb.setColor(Color.WHITE);
+        sb.setStroke(dp(1), 0xFFC9D1DB);
+        search.setBackground(sb);
+        search.setPadding(dp(10), 0, dp(10), 0);
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(0, dp(42), 2f);
+        slp.setMargins(dp(3), dp(3), dp(3), dp(3));
+        searchRow.addView(search, slp);
+        search.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence c, int a, int b, int d) { }
+            @Override public void onTextChanged(CharSequence c, int a, int b, int d) { }
+            @Override public void afterTextChanged(Editable e) {
+                query = e.toString().trim().toLowerCase(Locale.ROOT);
+                render();
+            }
+        });
+        unsureBtn = button("Unsure: hidden", v -> { showUnsure = !showUnsure; render(); });
+        unsureBtn.setTextSize(12);
+        searchRow.addView(unsureBtn);
+        root.addView(searchRow);
 
         FrameLayout frame = new FrameLayout(this);
         ListView list = new ListView(this);
@@ -213,7 +251,15 @@ public class MainActivity extends Activity {
     private void render() {
         Set<String> saved = store.set("saved");
         List<Post> shown = new ArrayList<>();
+        int unsure = 0;
         for (Post p : all) {
+            if (!p.englishKnown()) unsure++;
+            if (!p.englishKnown() && !showUnsure && !saved.contains(p.id)) continue;
+            if (!query.isEmpty()) {
+                String hay = (p.title + " " + p.source + " " + (p.qualification == null ? "" : p.qualification)
+                        + " " + (p.selection == null ? "" : p.selection)).toLowerCase(Locale.ROOT);
+                if (!hay.contains(query)) continue;
+            }
             if (savedTab && !saved.contains(p.id)) continue;
             if (filter.equals("permanent") && p.contractual()) continue;
             if (filter.equals("contractual") && !p.contractual()) continue;
@@ -237,6 +283,8 @@ public class MainActivity extends Activity {
         toggleStyle(fAll, filter.equals("all"));
         toggleStyle(fPerm, filter.equals("permanent"));
         toggleStyle(fCon, filter.equals("contractual"));
+        unsureBtn.setText(showUnsure ? "Unsure: shown (" + unsure + ")" : "Unsure: hidden (" + unsure + ")");
+        toggleStyle(unsureBtn, showUnsure);
 
         if (!updating) {
             String phone = store.phoneStatus();
@@ -248,8 +296,58 @@ public class MainActivity extends Activity {
         } else if (all.isEmpty()) {
             empty.setText("No posts yet.\nThe list is checked twice a day. Tap Refresh later.");
         } else {
-            empty.setText("No posts match this filter.");
+            empty.setText(query.isEmpty() ? "No posts match this filter." : "No posts match \"" + query + "\".");
         }
+    }
+
+    // ---------------- sources menu ----------------
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        MenuItem item = menu.add(0, 1, 0, "Sources");
+        item.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == 1) {
+            showSources();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    private void showSources() {
+        JSONArray arr = store.cache() == null ? null : Post.allSourcesOf(store.cache());
+        if (arr == null || arr.length() == 0) {
+            Toast.makeText(this, "Source list not downloaded yet. Tap Refresh first.", Toast.LENGTH_LONG).show();
+            return;
+        }
+        final String[] names = new String[arr.length()];
+        final String[] urls = new String[arr.length()];
+        for (int i = 0; i < arr.length(); i++) {
+            JSONObject o = arr.optJSONObject(i);
+            if (o == null) { names[i] = "?"; urls[i] = ""; continue; }
+            String where = o.optString("where", "server");
+            String mark;
+            if ("phone".equals(where)) mark = "📱 checked by your phone";
+            else if (o.isNull("ok")) mark = "";
+            else mark = o.optBoolean("ok") ? "✅ working" : "⚠️ not reached last time";
+            names[i] = o.optString("name") + (mark.isEmpty() ? "" : "\n      " + mark);
+            urls[i] = o.optString("url");
+        }
+        new AlertDialog.Builder(this)
+                .setTitle("Sources (tap to open the website)")
+                .setItems(names, (d, which) -> {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(urls[which])));
+                    } catch (Exception e) {
+                        Toast.makeText(this, "Couldn't open this link", Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .setNegativeButton("Close", null)
+                .show();
     }
 
     // ---------------- actions ----------------
@@ -347,8 +445,10 @@ public class MainActivity extends Activity {
             tags.setOrientation(LinearLayout.HORIZONTAL);
             tags.addView(p.contractual() ? pill("Contractual", ORANGE) : pill("Permanent", GREEN));
             LocalDate seen = parse(p.firstSeen);
+            if ("yes".equals(p.english)) tags.addView(pill("English ✓", BLUE));
+            else if (!p.englishKnown()) tags.addView(pill("Subject unsure", GREY));
             if (seen != null && ChronoUnit.DAYS.between(seen, LocalDate.now()) <= 2) {
-                tags.addView(pill("NEW", BLUE));
+                tags.addView(pill("NEW", RED));
             }
             card.addView(tags);
 
@@ -367,6 +467,12 @@ public class MainActivity extends Activity {
             } else if (p.multi) {
                 card.addView(line("Multiple subjects – English included", GREY, 13));
             }
+
+            TextView qual = line("🎓 Qualification: " + (p.qualification != null ? p.qualification
+                    : "not read – usually Master's (55%) + NET/SET, or PhD (UGC rules)"), 0xFF37474F, 13);
+            card.addView(qual);
+            card.addView(line("📝 Selection: " + (p.selection != null ? p.selection
+                    : "not stated – check the notice"), 0xFF37474F, 13));
 
             // Last date
             String custom = store.customDate(p.id);

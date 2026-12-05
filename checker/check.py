@@ -123,6 +123,7 @@ def parse_date(s):
 
 def find_last_date(text):
     """Return the latest plausible date written just after 'last date'."""
+    text = re.sub(r"posted\s*on\s*[A-Za-z]{3,9}\.?\s*\d{1,2},?\s*\d{4}", " ", text or "", flags=re.I)
     best = None
     for m in LAST_DATE_RE.finditer(text or ""):
         d = parse_date(text[m.end(): m.end() + 50])
@@ -251,45 +252,86 @@ def first_filter(link):
     return link
 
 
+SUBJECT_CTX_RE = re.compile(r"subjects?\b|discipline|विषय", re.I)
+EXAM_RE = re.compile(
+    r"written\s*(exam|examination|test)|screening\s*test|objective[\s-]*type|"
+    r"competitive\s*exam|preliminary\s*exam|main\s*exam|recruitment\s*(exam|test)|"
+    r"lecturer\s*exam|computer[\s-]*based\s*test|\bCBT\b|लिखित\s*परीक्षा|स्क्रीनिंग\s*परीक्षा", re.I)
+INTERVIEW_RE = re.compile(r"interview|walk[\s-]*in|viva|साक्षात्कार", re.I)
+
+
+def english_near_post(text):
+    """True if 'English' sits near the post name or a subject list (not in a menu)."""
+    for m in ENGLISH_RE.finditer(text or ""):
+        win = text[max(0, m.start() - 300): m.end() + 300]
+        if POST_RE.search(win) or SUBJECT_CTX_RE.search(win):
+            return True
+    return False
+
+
+def qualification(text):
+    """Short summary like "Master's (55%) + NET/SET, or PhD", or None."""
+    t = text or ""
+    pg = re.search(r"master'?s?\s*degree|post[\s-]*graduat|\bM\.\s?A\.?\b|\bPG\s*degree", t, re.I)
+    pct = re.search(r"\b(5[05])\s*(%|per\s*cent)", t, re.I)
+    net = re.search(r"\bNET\b|\bSLET\b|\bSET\b|\bJRF\b", t)
+    phd = re.search(r"Ph\.?\s?D", t, re.I)
+    if not (pg or pct or net or phd):
+        return None
+    base = "Master's" + (" (" + pct.group(1) + "%)" if pct else "")
+    if net and phd:
+        return base + " + NET/SET, or PhD"
+    if net:
+        return base + " + NET/SET"
+    if phd:
+        return base + " + PhD"
+    return base
+
+
+def selection(text):
+    t = text or ""
+    exam, interview = bool(EXAM_RE.search(t)), bool(INTERVIEW_RE.search(t))
+    if re.search(r"walk[\s-]*in", t, re.I) and not exam:
+        return "Interview only (walk-in)"
+    if exam and interview:
+        return "Written exam + interview"
+    if exam:
+        return "Written exam"
+    if interview:
+        return "Interview only"
+    return None
+
+
 def decide(link, budget):
-    """Work out whether a link is an English post. Returns a dict or None."""
+    """Decide whether a link is an English post.
+    Returns a dict, None (not English / not wanted) or "retry" (out of time)."""
     c = link["combined"]
-    english = bool(ENGLISH_RE.search(c))
+    in_title = bool(ENGLISH_RE.search(c))
     others = other_subjects(c)
-    info = {"english": english, "multi": bool(others) or bool(MANY_SUBJECTS_RE.search(c)),
-            "unconfirmed": False, "doc_text": "", "pdf": False}
-    if english:
-        # Still try to read the last date from the document if cheap enough.
-        if budget["left"] > 0:
-            budget["left"] -= 1
-            try:
-                text, _, is_pdf = document_text(link["url"])
-                info["doc_text"] = text[:200000]
-                info["pdf"] = is_pdf
-                if len(other_subjects(text)) >= 2:
-                    info["multi"] = True
-            except Exception:
-                pass
-        return info
-    if others and not MANY_SUBJECTS_RE.search(c):
+    if not in_title and others and not MANY_SUBJECTS_RE.search(c):
         return None   # a specific other subject, e.g. "Assistant Professor (Chemistry)"
+    info = {"english": "yes" if in_title else "unknown",
+            "multi": bool(others) or bool(MANY_SUBJECTS_RE.search(c)),
+            "doc_text": "", "pdf": False}
     if budget["left"] <= 0:
-        return "retry"
+        return info if in_title else "retry"
     budget["left"] -= 1
     try:
         text, readable, is_pdf = document_text(link["url"])
     except Exception:
         text, readable, is_pdf = "", False, False
+    info["doc_text"], info["pdf"] = text[:200000], is_pdf
+    if in_title:
+        if len(other_subjects(text)) >= 2:
+            info["multi"] = True
+        return info
     if not readable:
-        info["unconfirmed"] = True     # scanned PDF or unreachable page
+        return info                    # scanned PDF or unreachable: English unknown
+    if english_near_post(text):
+        info["english"] = "likely"
+        info["multi"] = True
         return info
-    if ENGLISH_RE.search(text):
-        info["english"] = True
-        info["multi"] = len(other_subjects(text)) >= 1
-        info["doc_text"] = text[:200000]
-        info["pdf"] = is_pdf
-        return info
-    return None
+    return None                        # readable notice with no English post
 
 
 def load(name, default):
@@ -319,7 +361,7 @@ def main():
     health = []
 
     phone_sources = [{"name": s["name"], "urls": s["urls"]}
-                     for s in sources if s.get("where") == "phone"]
+                     for s in sources if s.get("where") in ("phone", "both")]
     for src in sources:
         if src.get("where") == "phone":
             continue                   # these sites block GitHub; the app checks them
@@ -350,6 +392,7 @@ def main():
                     continue
                 cache[link["url"]] = "post"
                 text_for_type = link["combined"] + " " + info["doc_text"][:3000]
+                details = link["combined"] + " " + info["doc_text"]
                 last = find_last_date(link["text"])
                 if not last and info["pdf"]:   # web pages carry unrelated dates
                     last = find_last_date(info["doc_text"])
@@ -359,8 +402,11 @@ def main():
                     "source": src["name"],
                     "url": link["url"],
                     "type": "contractual" if CONTRACT_RE.search(text_for_type) else "permanent",
+                    "english": info["english"],
                     "multi_subject": bool(info["multi"]),
-                    "subject_unconfirmed": bool(info["unconfirmed"]),
+                    "subject_unconfirmed": info["english"] == "unknown",
+                    "qualification": qualification(details),
+                    "selection": selection(details),
                     "last_date": last.isoformat() if last else None,
                     "first_seen": TODAY.isoformat(),
                 }
@@ -380,7 +426,11 @@ def main():
     kept.sort(key=lambda p: (p["first_seen"], p["title"]), reverse=True)
 
     now = dt.datetime.now(IST).replace(microsecond=0).isoformat()
-    save("vacancies.json", {"updated": now, "posts": kept, "phone_sources": phone_sources})
+    status = {h["source"]: h["ok"] for h in health}
+    all_sources = [{"name": s["name"], "url": s["urls"][0], "where": s.get("where", "server"),
+                    "ok": status.get(s["name"])} for s in sources]
+    save("vacancies.json", {"updated": now, "posts": kept, "phone_sources": phone_sources,
+                            "all_sources": all_sources})
     save("health.json", {"checked": now, "sources": health})
     if len(cache) > 20000:      # keep the cache file small
         cache = dict(list(cache.items())[-15000:])

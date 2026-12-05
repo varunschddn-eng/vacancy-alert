@@ -70,6 +70,7 @@ final class PhoneChecker {
             "various\\s*subjects|different\\s*subjects|multiple\\s*subjects|all\\s*subjects|विभिन्न\\s*विषय", F);
     private static final Pattern CONTRACT = Pattern.compile(
             "guest|ad[\\s-]?hoc|contract|temporary|visiting|part[\\s-]?time|on\\s*tenure|अतिथि|संविदा|अस्थायी", F);
+    private static final Pattern WALKIN = Pattern.compile("walk[\\s-]*in", F);
     private static final Pattern YEAR = Pattern.compile("\\b(20[0-4]\\d)\\b");
     private static final Pattern LAST = Pattern.compile(
             "last\\s*date|closing\\s*date|end\\s*date|अंतिम\\s*तिथि|अन्तिम\\s*तिथि", F);
@@ -191,6 +192,9 @@ final class PhoneChecker {
             p.type = CONTRACT.matcher(text).find() ? "contractual" : "permanent";
             p.multi = english ? (others || many) : false;
             p.unconfirmed = !english;
+            p.english = english ? "yes" : "unknown";
+            p.selection = WALKIN.matcher(text).find() ? "Interview only (walk-in)" : null;
+            p.qualification = null;
             p.lastDate = lastDate(text);
             p.firstSeen = today;
             p.fromPhone = true;

@@ -120,7 +120,8 @@ final class Sync {
         Set<String> seen = st.set("seen");
         List<Post> fresh = new ArrayList<>();
         for (Post p : posts) {
-            if (!seen.contains(p.id)) fresh.add(p);
+            // Only posts known to be for English trigger alerts.
+            if (!seen.contains(p.id) && p.englishKnown()) fresh.add(p);
         }
         // On the very first download, everything is "new": don't flood the user.
         if (notify && st.initialized() && !fresh.isEmpty()) {
