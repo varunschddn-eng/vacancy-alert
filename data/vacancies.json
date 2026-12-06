@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T20:18:23+05:30",
+ "updated": "2026-12-06T08:48:07+05:30",
  "posts": [],
  "phone_sources": [
   {
@@ -116,7 +116,7 @@
    "name": "HPPSC (Himachal Pradesh)",
    "url": "https://hppsc.hp.gov.in/",
    "where": "server",
-   "ok": false
+   "ok": true
   },
   {
    "name": "PPSC (Punjab)",
