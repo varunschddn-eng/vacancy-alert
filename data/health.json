@@ -1,10 +1,10 @@
 {
- "checked": "2026-12-08T08:57:19+05:30",
+ "checked": "2026-12-08T19:19:56+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
    "ok": true,
-   "links": 106,
+   "links": 111,
    "matches": 0,
    "error": ""
   },
@@ -24,10 +24,10 @@
   },
   {
    "source": "JPSC (Jharkhand)",
-   "ok": false,
-   "links": 0,
+   "ok": true,
+   "links": 92,
    "matches": 0,
-   "error": "ConnectionError: HTTPSConnectionPool(host='jpsc.gov.in', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='jpsc.gov.in'"
+   "error": ""
   },
   {
    "source": "WBCSC (West Bengal)",
@@ -46,16 +46,16 @@
   {
    "source": "Kerala PSC",
    "ok": true,
-   "links": 76,
+   "links": 82,
    "matches": 0,
    "error": ""
   },
   {
    "source": "Delhi University",
-   "ok": false,
-   "links": 0,
+   "ok": true,
+   "links": 863,
    "matches": 0,
-   "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.du.ac.in/"
+   "error": ""
   },
   {
    "source": "JNU",
@@ -95,15 +95,15 @@
   {
    "source": "University of Hyderabad",
    "ok": true,
-   "links": 119,
+   "links": 120,
    "matches": 0,
    "error": ""
   },
   {
    "source": "FreeJobAlert",
    "ok": true,
-   "links": 328,
-   "matches": 0,
+   "links": 324,
+   "matches": 1,
    "error": ""
   }
  ]

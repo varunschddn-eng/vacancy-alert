@@ -1,6 +1,21 @@
 {
- "updated": "2026-12-08T08:57:19+05:30",
- "posts": [],
+ "updated": "2026-12-08T19:19:56+05:30",
+ "posts": [
+  {
+   "id": "0977a6d6a418",
+   "title": "APPSC 160 Senior Lecturer & Lecturer Posts Online Form 2026",
+   "source": "FreeJobAlert",
+   "url": "https://www.freejobalert.com/articles/appsc-recruitment-2026-apply-online-for-160-senior-lecturer-and-lecturer-posts-3073321",
+   "type": "permanent",
+   "english": "unknown",
+   "multi_subject": false,
+   "subject_unconfirmed": true,
+   "qualification": null,
+   "selection": null,
+   "last_date": null,
+   "first_seen": "2026-12-08"
+  }
+ ],
  "phone_sources": [
   {
    "name": "UPESSC (Uttar Pradesh)",
@@ -152,7 +167,7 @@
    "name": "JPSC (Jharkhand)",
    "url": "https://jpsc.gov.in/",
    "where": "server",
-   "ok": false
+   "ok": true
   },
   {
    "name": "WBCSC (West Bengal)",
@@ -188,7 +203,7 @@
    "name": "Delhi University",
    "url": "https://www.du.ac.in/",
    "where": "both",
-   "ok": false
+   "ok": true
   },
   {
    "name": "JNU",
