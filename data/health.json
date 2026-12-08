@@ -1,10 +1,10 @@
 {
- "checked": "2026-12-07T19:24:21+05:30",
+ "checked": "2026-12-08T08:57:19+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
    "ok": true,
-   "links": 107,
+   "links": 106,
    "matches": 0,
    "error": ""
   },
@@ -24,10 +24,10 @@
   },
   {
    "source": "JPSC (Jharkhand)",
-   "ok": true,
-   "links": 92,
+   "ok": false,
+   "links": 0,
    "matches": 0,
-   "error": ""
+   "error": "ConnectionError: HTTPSConnectionPool(host='jpsc.gov.in', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='jpsc.gov.in'"
   },
   {
    "source": "WBCSC (West Bengal)",
@@ -60,7 +60,7 @@
   {
    "source": "JNU",
    "ok": true,
-   "links": 253,
+   "links": 250,
    "matches": 0,
    "error": ""
   },
@@ -102,7 +102,7 @@
   {
    "source": "FreeJobAlert",
    "ok": true,
-   "links": 326,
+   "links": 328,
    "matches": 0,
    "error": ""
   }
