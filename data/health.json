@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-09T09:19:05+05:30",
+ "checked": "2026-12-09T19:51:43+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
@@ -59,10 +59,10 @@
   },
   {
    "source": "JNU",
-   "ok": false,
-   "links": 0,
+   "ok": true,
+   "links": 253,
    "matches": 0,
-   "error": "ConnectTimeout: HTTPSConnectionPool(host='www.jnu.ac.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.jnu.ac"
+   "error": ""
   },
   {
    "source": "BHU",
@@ -88,21 +88,21 @@
   {
    "source": "University of Allahabad",
    "ok": true,
-   "links": 333,
+   "links": 334,
    "matches": 0,
    "error": ""
   },
   {
    "source": "University of Hyderabad",
    "ok": true,
-   "links": 120,
+   "links": 119,
    "matches": 0,
    "error": ""
   },
   {
    "source": "FreeJobAlert",
    "ok": true,
-   "links": 326,
+   "links": 331,
    "matches": 1,
    "error": ""
   }
