@@ -1,10 +1,10 @@
 {
- "checked": "2026-12-10T09:35:13+05:30",
+ "checked": "2026-12-10T19:56:55+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
    "ok": true,
-   "links": 111,
+   "links": 112,
    "matches": 0,
    "error": ""
   },
@@ -60,7 +60,7 @@
   {
    "source": "JNU",
    "ok": true,
-   "links": 253,
+   "links": 254,
    "matches": 0,
    "error": ""
   },
@@ -81,7 +81,7 @@
   {
    "source": "Jamia Millia Islamia",
    "ok": true,
-   "links": 221,
+   "links": 220,
    "matches": 0,
    "error": ""
   },
@@ -102,8 +102,8 @@
   {
    "source": "FreeJobAlert",
    "ok": true,
-   "links": 330,
-   "matches": 1,
+   "links": 329,
+   "matches": 0,
    "error": ""
   }
  ]
