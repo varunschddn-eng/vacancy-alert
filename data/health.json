@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-10T19:56:55+05:30",
+ "checked": "2026-12-11T09:30:59+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
@@ -53,7 +53,7 @@
   {
    "source": "Delhi University",
    "ok": true,
-   "links": 863,
+   "links": 864,
    "matches": 0,
    "error": ""
   },
@@ -102,7 +102,7 @@
   {
    "source": "FreeJobAlert",
    "ok": true,
-   "links": 329,
+   "links": 326,
    "matches": 0,
    "error": ""
   }
