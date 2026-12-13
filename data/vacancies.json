@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T09:37:33+05:30",
+ "updated": "2026-12-13T19:26:59+05:30",
  "posts": [
   {
    "id": "0977a6d6a418",
@@ -131,7 +131,7 @@
    "name": "HPPSC (Himachal Pradesh)",
    "url": "https://hppsc.hp.gov.in/",
    "where": "server",
-   "ok": true
+   "ok": false
   },
   {
    "name": "PPSC (Punjab)",

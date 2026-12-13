@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-13T09:37:33+05:30",
+ "checked": "2026-12-13T19:26:59+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
@@ -10,10 +10,10 @@
   },
   {
    "source": "HPPSC (Himachal Pradesh)",
-   "ok": true,
-   "links": 30,
+   "ok": false,
+   "links": 0,
    "matches": 0,
-   "error": ""
+   "error": "ConnectionError: HTTPSConnectionPool(host='hppsc.hp.gov.in', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='hppsc.hp"
   },
   {
    "source": "BSUSC (Bihar)",
@@ -46,7 +46,7 @@
   {
    "source": "Kerala PSC",
    "ok": true,
-   "links": 76,
+   "links": 82,
    "matches": 0,
    "error": ""
   },
