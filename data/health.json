@@ -1,10 +1,10 @@
 {
- "checked": "2026-12-12T19:23:21+05:30",
+ "checked": "2026-12-13T09:37:33+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
    "ok": true,
-   "links": 114,
+   "links": 112,
    "matches": 0,
    "error": ""
   },
@@ -31,10 +31,10 @@
   },
   {
    "source": "WBCSC (West Bengal)",
-   "ok": true,
-   "links": 10,
+   "ok": false,
+   "links": 0,
    "matches": 0,
-   "error": ""
+   "error": "HTTPError: 403 Client Error: Forbidden for url: https://wbcsc.org.in/wbcsc/"
   },
   {
    "source": "OPSC (Odisha)",
@@ -46,7 +46,7 @@
   {
    "source": "Kerala PSC",
    "ok": true,
-   "links": 77,
+   "links": 76,
    "matches": 0,
    "error": ""
   },
@@ -102,7 +102,7 @@
   {
    "source": "FreeJobAlert",
    "ok": true,
-   "links": 330,
+   "links": 329,
    "matches": 0,
    "error": ""
   }
