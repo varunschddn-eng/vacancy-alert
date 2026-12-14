@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T09:37:01+05:30",
+ "updated": "2026-12-14T20:00:23+05:30",
  "posts": [
   {
    "id": "0977a6d6a418",
@@ -173,7 +173,7 @@
    "name": "WBCSC (West Bengal)",
    "url": "https://wbcsc.org.in/wbcsc/",
    "where": "server",
-   "ok": false
+   "ok": true
   },
   {
    "name": "OPSC (Odisha)",
