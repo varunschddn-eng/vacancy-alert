@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14T20:00:23+05:30",
+ "checked": "2026-12-15T09:30:39+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
@@ -13,7 +13,7 @@
    "ok": false,
    "links": 0,
    "matches": 0,
-   "error": "ConnectionError: HTTPSConnectionPool(host='hppsc.hp.gov.in', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='hppsc.hp"
+   "error": "ConnectTimeout: HTTPSConnectionPool(host='hppsc.hp.gov.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='hppsc.hp"
   },
   {
    "source": "BSUSC (Bihar)",
@@ -46,16 +46,16 @@
   {
    "source": "Kerala PSC",
    "ok": true,
-   "links": 76,
+   "links": 82,
    "matches": 0,
    "error": ""
   },
   {
    "source": "Delhi University",
-   "ok": true,
-   "links": 868,
+   "ok": false,
+   "links": 0,
    "matches": 0,
-   "error": ""
+   "error": "HTTPError: 504 Server Error: Gateway Timeout for url: https://www.du.ac.in/"
   },
   {
    "source": "JNU",

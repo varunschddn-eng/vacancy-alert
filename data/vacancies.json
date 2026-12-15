@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T20:00:23+05:30",
+ "updated": "2026-12-15T09:30:39+05:30",
  "posts": [
   {
    "id": "0977a6d6a418",
@@ -203,7 +203,7 @@
    "name": "Delhi University",
    "url": "https://www.du.ac.in/",
    "where": "both",
-   "ok": true
+   "ok": false
   },
   {
    "name": "JNU",
