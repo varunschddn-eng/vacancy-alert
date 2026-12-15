@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-15T09:30:39+05:30",
+ "updated": "2026-12-15T19:50:35+05:30",
  "posts": [
+  {
+   "id": "f24ce694b9ce",
+   "title": "NEHU Guest Faculty Online Form 2026 (103 Vacancy)",
+   "source": "FreeJobAlert",
+   "url": "https://www.freejobalert.com/articles/nehu-guest-faculty-recruitment-2026-3090474",
+   "type": "contractual",
+   "english": "unknown",
+   "multi_subject": false,
+   "subject_unconfirmed": true,
+   "qualification": null,
+   "selection": null,
+   "last_date": null,
+   "first_seen": "2026-12-15"
+  },
   {
    "id": "0977a6d6a418",
    "title": "APPSC 160 Senior Lecturer & Lecturer Posts Online Form 2026",
@@ -203,7 +217,7 @@
    "name": "Delhi University",
    "url": "https://www.du.ac.in/",
    "where": "both",
-   "ok": false
+   "ok": true
   },
   {
    "name": "JNU",
