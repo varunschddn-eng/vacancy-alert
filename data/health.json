@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-15T19:50:35+05:30",
+ "checked": "2026-12-16T08:31:38+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
@@ -13,7 +13,7 @@
    "ok": false,
    "links": 0,
    "matches": 0,
-   "error": "ConnectionError: HTTPSConnectionPool(host='hppsc.hp.gov.in', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='hppsc.hp"
+   "error": "ConnectTimeout: HTTPSConnectionPool(host='hppsc.hp.gov.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='hppsc.hp"
   },
   {
    "source": "BSUSC (Bihar)",
@@ -46,7 +46,7 @@
   {
    "source": "Kerala PSC",
    "ok": true,
-   "links": 76,
+   "links": 77,
    "matches": 0,
    "error": ""
   },
@@ -60,7 +60,7 @@
   {
    "source": "JNU",
    "ok": true,
-   "links": 255,
+   "links": 254,
    "matches": 0,
    "error": ""
   },
