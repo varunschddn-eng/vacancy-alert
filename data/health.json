@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-17T08:36:31+05:30",
+ "checked": "2026-12-17T19:03:40+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
@@ -13,7 +13,7 @@
    "ok": false,
    "links": 0,
    "matches": 0,
-   "error": "ConnectTimeout: HTTPSConnectionPool(host='hppsc.hp.gov.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='hppsc.hp"
+   "error": "ConnectionError: HTTPSConnectionPool(host='hppsc.hp.gov.in', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='hppsc.hp"
   },
   {
    "source": "BSUSC (Bihar)",
@@ -53,7 +53,7 @@
   {
    "source": "Delhi University",
    "ok": true,
-   "links": 866,
+   "links": 868,
    "matches": 0,
    "error": ""
   },
@@ -102,7 +102,7 @@
   {
    "source": "FreeJobAlert",
    "ok": true,
-   "links": 330,
+   "links": 331,
    "matches": 0,
    "error": ""
   }
