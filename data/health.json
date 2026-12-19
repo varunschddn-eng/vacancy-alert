@@ -1,10 +1,10 @@
 {
- "checked": "2026-12-18T18:59:50+05:30",
+ "checked": "2026-12-19T08:33:42+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
    "ok": true,
-   "links": 104,
+   "links": 100,
    "matches": 0,
    "error": ""
   },
@@ -13,7 +13,7 @@
    "ok": false,
    "links": 0,
    "matches": 0,
-   "error": "ConnectTimeout: HTTPSConnectionPool(host='hppsc.hp.gov.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='hppsc.hp"
+   "error": "ConnectionError: HTTPSConnectionPool(host='hppsc.hp.gov.in', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='hppsc.hp"
   },
   {
    "source": "BSUSC (Bihar)",
@@ -38,10 +38,10 @@
   },
   {
    "source": "OPSC (Odisha)",
-   "ok": true,
-   "links": 37,
+   "ok": false,
+   "links": 0,
    "matches": 0,
-   "error": ""
+   "error": "ConnectTimeout: HTTPSConnectionPool(host='opsc.gov.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='opsc.gov.in'"
   },
   {
    "source": "Kerala PSC",
@@ -102,8 +102,8 @@
   {
    "source": "FreeJobAlert",
    "ok": true,
-   "links": 331,
-   "matches": 0,
+   "links": 335,
+   "matches": 4,
    "error": ""
   }
  ]
