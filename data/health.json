@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-19T08:33:42+05:30",
+ "checked": "2026-12-19T18:47:16+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
@@ -81,7 +81,7 @@
   {
    "source": "Jamia Millia Islamia",
    "ok": true,
-   "links": 219,
+   "links": 220,
    "matches": 0,
    "error": ""
   },
@@ -102,7 +102,7 @@
   {
    "source": "FreeJobAlert",
    "ok": true,
-   "links": 335,
+   "links": 332,
    "matches": 4,
    "error": ""
   }
