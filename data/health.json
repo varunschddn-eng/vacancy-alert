@@ -1,10 +1,10 @@
 {
- "checked": "2026-12-19T18:47:16+05:30",
+ "checked": "2026-12-20T08:31:17+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
    "ok": true,
-   "links": 100,
+   "links": 95,
    "matches": 0,
    "error": ""
   },
@@ -46,7 +46,7 @@
   {
    "source": "Kerala PSC",
    "ok": true,
-   "links": 76,
+   "links": 77,
    "matches": 0,
    "error": ""
   },
