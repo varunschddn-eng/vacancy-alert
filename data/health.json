@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-21T19:07:47+05:30",
+ "checked": "2026-12-22T08:43:46+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
@@ -13,7 +13,7 @@
    "ok": false,
    "links": 0,
    "matches": 0,
-   "error": "ConnectTimeout: HTTPSConnectionPool(host='hppsc.hp.gov.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='hppsc.hp"
+   "error": "ConnectionError: HTTPSConnectionPool(host='hppsc.hp.gov.in', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='hppsc.hp"
   },
   {
    "source": "BSUSC (Bihar)",
@@ -102,8 +102,8 @@
   {
    "source": "FreeJobAlert",
    "ok": true,
-   "links": 332,
-   "matches": 4,
+   "links": 330,
+   "matches": 3,
    "error": ""
   }
  ]
