@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22T08:43:46+05:30",
+ "checked": "2026-12-22T19:03:34+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
@@ -38,10 +38,10 @@
   },
   {
    "source": "OPSC (Odisha)",
-   "ok": false,
+   "ok": true,
    "links": 0,
    "matches": 0,
-   "error": "ConnectTimeout: HTTPSConnectionPool(host='opsc.gov.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='opsc.gov.in'"
+   "error": ""
   },
   {
    "source": "Kerala PSC",
@@ -53,7 +53,7 @@
   {
    "source": "Delhi University",
    "ok": true,
-   "links": 872,
+   "links": 874,
    "matches": 0,
    "error": ""
   },
@@ -102,8 +102,8 @@
   {
    "source": "FreeJobAlert",
    "ok": true,
-   "links": 330,
-   "matches": 3,
+   "links": 337,
+   "matches": 5,
    "error": ""
   }
  ]
