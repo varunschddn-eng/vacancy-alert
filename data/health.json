@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-25T18:57:19+05:30",
+ "checked": "2026-12-26T08:38:20+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
@@ -46,7 +46,7 @@
   {
    "source": "Kerala PSC",
    "ok": true,
-   "links": 77,
+   "links": 76,
    "matches": 0,
    "error": ""
   },
@@ -60,7 +60,7 @@
   {
    "source": "JNU",
    "ok": true,
-   "links": 253,
+   "links": 252,
    "matches": 0,
    "error": ""
   },
@@ -102,7 +102,7 @@
   {
    "source": "FreeJobAlert",
    "ok": true,
-   "links": 337,
+   "links": 335,
    "matches": 0,
    "error": ""
   }
