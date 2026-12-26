@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T08:38:20+05:30",
+ "updated": "2026-12-26T18:51:31+05:30",
  "posts": [
   {
    "id": "d4b44936f2b5",
@@ -221,7 +221,7 @@
    "name": "OPSC (Odisha)",
    "url": "https://opsc.gov.in/",
    "where": "server",
-   "ok": true
+   "ok": false
   },
   {
    "name": "GPSC (Gujarat)",
