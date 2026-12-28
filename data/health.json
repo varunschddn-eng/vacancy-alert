@@ -1,10 +1,10 @@
 {
- "checked": "2026-12-27T18:53:28+05:30",
+ "checked": "2026-12-28T08:43:20+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
    "ok": true,
-   "links": 90,
+   "links": 88,
    "matches": 0,
    "error": ""
   },
@@ -102,7 +102,7 @@
   {
    "source": "FreeJobAlert",
    "ok": true,
-   "links": 338,
+   "links": 336,
    "matches": 1,
    "error": ""
   }
