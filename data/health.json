@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28T08:43:20+05:30",
+ "checked": "2026-12-28T19:09:35+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
@@ -39,28 +39,28 @@
   {
    "source": "OPSC (Odisha)",
    "ok": true,
-   "links": 68,
+   "links": 66,
    "matches": 0,
    "error": ""
   },
   {
    "source": "Kerala PSC",
    "ok": true,
-   "links": 76,
+   "links": 82,
    "matches": 0,
    "error": ""
   },
   {
    "source": "Delhi University",
    "ok": true,
-   "links": 875,
+   "links": 876,
    "matches": 0,
    "error": ""
   },
   {
    "source": "JNU",
    "ok": true,
-   "links": 252,
+   "links": 254,
    "matches": 0,
    "error": ""
   },
@@ -102,7 +102,7 @@
   {
    "source": "FreeJobAlert",
    "ok": true,
-   "links": 336,
+   "links": 340,
    "matches": 1,
    "error": ""
   }
