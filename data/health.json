@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29T09:58:51+05:30",
+ "checked": "2026-12-29T19:03:58+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
@@ -39,28 +39,28 @@
   {
    "source": "OPSC (Odisha)",
    "ok": true,
-   "links": 66,
-   "matches": 0,
+   "links": 69,
+   "matches": 1,
    "error": ""
   },
   {
    "source": "Kerala PSC",
    "ok": true,
-   "links": 76,
+   "links": 82,
    "matches": 0,
    "error": ""
   },
   {
    "source": "Delhi University",
-   "ok": true,
-   "links": 876,
+   "ok": false,
+   "links": 0,
    "matches": 0,
-   "error": ""
+   "error": "HTTPError: 503 Server Error: Service Unavailable for url: https://www.du.ac.in/"
   },
   {
    "source": "JNU",
    "ok": true,
-   "links": 252,
+   "links": 251,
    "matches": 0,
    "error": ""
   },
@@ -81,7 +81,7 @@
   {
    "source": "Jamia Millia Islamia",
    "ok": true,
-   "links": 220,
+   "links": 221,
    "matches": 0,
    "error": ""
   },
@@ -102,8 +102,8 @@
   {
    "source": "FreeJobAlert",
    "ok": true,
-   "links": 338,
-   "matches": 1,
+   "links": 339,
+   "matches": 0,
    "error": ""
   }
  ]

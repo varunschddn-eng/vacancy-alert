@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-29T09:58:51+05:30",
+ "updated": "2026-12-29T19:03:58+05:30",
  "posts": [
+  {
+   "id": "96a4ffda8ae4",
+   "title": "picture_as_pdf View PDF",
+   "source": "OPSC (Odisha)",
+   "url": "https://opsc.gov.in/wp-content/uploads/2026/11/032526_APBS_Recommend_EM_.pdf",
+   "type": "permanent",
+   "english": "unknown",
+   "multi_subject": false,
+   "subject_unconfirmed": true,
+   "qualification": null,
+   "selection": null,
+   "last_date": null,
+   "first_seen": "2026-12-29"
+  },
   {
    "id": "d4b44936f2b5",
    "title": "GGU Bilaspur Guest Faculty Recruitment 2026",
@@ -245,7 +259,7 @@
    "name": "Delhi University",
    "url": "https://www.du.ac.in/",
    "where": "both",
-   "ok": true
+   "ok": false
   },
   {
    "name": "JNU",
