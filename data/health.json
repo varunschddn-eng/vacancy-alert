@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29T19:03:58+05:30",
+ "checked": "2026-12-30T08:44:48+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
@@ -46,7 +46,7 @@
   {
    "source": "Kerala PSC",
    "ok": true,
-   "links": 82,
+   "links": 76,
    "matches": 0,
    "error": ""
   },
@@ -55,7 +55,7 @@
    "ok": false,
    "links": 0,
    "matches": 0,
-   "error": "HTTPError: 503 Server Error: Service Unavailable for url: https://www.du.ac.in/"
+   "error": "ReadTimeout: HTTPSConnectionPool(host='www.du.ac.in', port=443): Read timed out. (read timeout=40)"
   },
   {
    "source": "JNU",
@@ -102,7 +102,7 @@
   {
    "source": "FreeJobAlert",
    "ok": true,
-   "links": 339,
+   "links": 340,
    "matches": 0,
    "error": ""
   }
