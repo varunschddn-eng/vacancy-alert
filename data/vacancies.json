@@ -1,11 +1,39 @@
 {
- "updated": "2026-12-30T08:44:48+05:30",
+ "updated": "2026-12-30T19:01:18+05:30",
  "posts": [
   {
    "id": "96a4ffda8ae4",
    "title": "picture_as_pdf View PDF",
    "source": "OPSC (Odisha)",
    "url": "https://opsc.gov.in/wp-content/uploads/2026/11/032526_APBS_Recommend_EM_.pdf",
+   "type": "permanent",
+   "english": "unknown",
+   "multi_subject": false,
+   "subject_unconfirmed": true,
+   "qualification": null,
+   "selection": null,
+   "last_date": null,
+   "first_seen": "2026-12-30"
+  },
+  {
+   "id": "b091109ded96",
+   "title": "JIPMER Assistant Professor Online Form 2026 (40 Vacancy)",
+   "source": "FreeJobAlert",
+   "url": "https://www.freejobalert.com/articles/jipmer-assistant-professor-recruitment-2027-3095073",
+   "type": "permanent",
+   "english": "unknown",
+   "multi_subject": false,
+   "subject_unconfirmed": true,
+   "qualification": null,
+   "selection": null,
+   "last_date": null,
+   "first_seen": "2026-12-30"
+  },
+  {
+   "id": "2151cabfbe26",
+   "title": "HPRCA Assistant Lecturer Online Form 2026 (40 Vacancy)",
+   "source": "FreeJobAlert",
+   "url": "https://www.freejobalert.com/articles/hprca-assistant-lecturer-recruitment-2027-3095236",
    "type": "permanent",
    "english": "unknown",
    "multi_subject": false,
