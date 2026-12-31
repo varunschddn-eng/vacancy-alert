@@ -1,11 +1,25 @@
 {
- "updated": "2026-12-31T08:44:59+05:30",
+ "updated": "2026-12-31T19:01:05+05:30",
  "posts": [
   {
    "id": "96a4ffda8ae4",
    "title": "picture_as_pdf View PDF",
    "source": "OPSC (Odisha)",
    "url": "https://opsc.gov.in/wp-content/uploads/2026/11/032526_APBS_Recommend_EM_.pdf",
+   "type": "permanent",
+   "english": "unknown",
+   "multi_subject": false,
+   "subject_unconfirmed": true,
+   "qualification": null,
+   "selection": null,
+   "last_date": null,
+   "first_seen": "2026-12-31"
+  },
+  {
+   "id": "7b8e94329403",
+   "title": "DME MP Assistant Professor Online Form 2026 (462 Vacancy)",
+   "source": "FreeJobAlert",
+   "url": "https://www.freejobalert.com/articles/dme-mp-assistant-professor-recruitment-2026-27-3095667",
    "type": "permanent",
    "english": "unknown",
    "multi_subject": false,

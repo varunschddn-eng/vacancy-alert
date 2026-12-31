@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31T08:44:59+05:30",
+ "checked": "2026-12-31T19:01:05+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
@@ -55,7 +55,7 @@
    "ok": false,
    "links": 0,
    "matches": 0,
-   "error": "ConnectionError: HTTPSConnectionPool(host='www.du.ac.in', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='www.du.ac.i"
+   "error": "ReadTimeout: HTTPSConnectionPool(host='www.du.ac.in', port=443): Read timed out. (read timeout=40)"
   },
   {
    "source": "JNU",
@@ -102,8 +102,8 @@
   {
    "source": "FreeJobAlert",
    "ok": true,
-   "links": 338,
-   "matches": 2,
+   "links": 340,
+   "matches": 4,
    "error": ""
   }
  ]
