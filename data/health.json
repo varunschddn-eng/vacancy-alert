@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-30T19:01:18+05:30",
+ "checked": "2026-12-31T08:44:59+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
@@ -13,7 +13,7 @@
    "ok": false,
    "links": 0,
    "matches": 0,
-   "error": "ConnectTimeout: HTTPSConnectionPool(host='hppsc.hp.gov.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='hppsc.hp"
+   "error": "ConnectionError: HTTPSConnectionPool(host='hppsc.hp.gov.in', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='hppsc.hp"
   },
   {
    "source": "BSUSC (Bihar)",
@@ -39,14 +39,14 @@
   {
    "source": "OPSC (Odisha)",
    "ok": true,
-   "links": 70,
+   "links": 72,
    "matches": 1,
    "error": ""
   },
   {
    "source": "Kerala PSC",
    "ok": true,
-   "links": 82,
+   "links": 76,
    "matches": 0,
    "error": ""
   },
@@ -55,12 +55,12 @@
    "ok": false,
    "links": 0,
    "matches": 0,
-   "error": "ReadTimeout: HTTPSConnectionPool(host='www.du.ac.in', port=443): Read timed out. (read timeout=40)"
+   "error": "ConnectionError: HTTPSConnectionPool(host='www.du.ac.in', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='www.du.ac.i"
   },
   {
    "source": "JNU",
    "ok": true,
-   "links": 254,
+   "links": 251,
    "matches": 0,
    "error": ""
   },
