@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T08:42:21+05:30",
+ "updated": "2027-01-01T19:00:38+05:30",
  "posts": [
   {
    "id": "96a4ffda8ae4",
@@ -265,7 +265,7 @@
    "name": "JPSC (Jharkhand)",
    "url": "https://jpsc.gov.in/",
    "where": "server",
-   "ok": false
+   "ok": true
   },
   {
    "name": "WBCSC (West Bengal)",
@@ -295,7 +295,7 @@
    "name": "Kerala PSC",
    "url": "https://www.keralapsc.gov.in/",
    "where": "server",
-   "ok": false
+   "ok": true
   },
   {
    "name": "Delhi University",
