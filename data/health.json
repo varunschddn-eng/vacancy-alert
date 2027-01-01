@@ -1,10 +1,10 @@
 {
- "checked": "2026-12-31T19:01:05+05:30",
+ "checked": "2027-01-01T08:42:21+05:30",
  "sources": [
   {
    "source": "UPPSC (Uttar Pradesh)",
    "ok": true,
-   "links": 88,
+   "links": 84,
    "matches": 0,
    "error": ""
   },
@@ -24,10 +24,10 @@
   },
   {
    "source": "JPSC (Jharkhand)",
-   "ok": true,
-   "links": 92,
+   "ok": false,
+   "links": 0,
    "matches": 0,
-   "error": ""
+   "error": "ConnectionError: HTTPSConnectionPool(host='jpsc.gov.in', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='jpsc.gov.in'"
   },
   {
    "source": "WBCSC (West Bengal)",
@@ -39,23 +39,23 @@
   {
    "source": "OPSC (Odisha)",
    "ok": true,
-   "links": 72,
+   "links": 73,
    "matches": 1,
    "error": ""
   },
   {
    "source": "Kerala PSC",
-   "ok": true,
-   "links": 76,
-   "matches": 0,
-   "error": ""
-  },
-  {
-   "source": "Delhi University",
    "ok": false,
    "links": 0,
    "matches": 0,
-   "error": "ReadTimeout: HTTPSConnectionPool(host='www.du.ac.in', port=443): Read timed out. (read timeout=40)"
+   "error": "ConnectionError: HTTPSConnectionPool(host='www.keralapsc.gov.in', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='www"
+  },
+  {
+   "source": "Delhi University",
+   "ok": true,
+   "links": 566,
+   "matches": 0,
+   "error": ""
   },
   {
    "source": "JNU",
@@ -102,8 +102,8 @@
   {
    "source": "FreeJobAlert",
    "ok": true,
-   "links": 340,
-   "matches": 4,
+   "links": 337,
+   "matches": 2,
    "error": ""
   }
  ]

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T19:01:05+05:30",
+ "updated": "2027-01-01T08:42:21+05:30",
  "posts": [
   {
    "id": "96a4ffda8ae4",
@@ -13,7 +13,7 @@
    "qualification": null,
    "selection": null,
    "last_date": null,
-   "first_seen": "2026-12-31"
+   "first_seen": "2027-01-01"
   },
   {
    "id": "7b8e94329403",
@@ -265,7 +265,7 @@
    "name": "JPSC (Jharkhand)",
    "url": "https://jpsc.gov.in/",
    "where": "server",
-   "ok": true
+   "ok": false
   },
   {
    "name": "WBCSC (West Bengal)",
@@ -295,13 +295,13 @@
    "name": "Kerala PSC",
    "url": "https://www.keralapsc.gov.in/",
    "where": "server",
-   "ok": true
+   "ok": false
   },
   {
    "name": "Delhi University",
    "url": "https://www.du.ac.in/",
    "where": "both",
-   "ok": false
+   "ok": true
   },
   {
    "name": "JNU",
